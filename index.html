@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lighters &amp; Lottery — a tabletop game of bad odds</title>
+  <meta name="description" content="A goofy, gambling-soaked tabletop RPG about disposable heroes, cursed scratch cards, and one (1) flick left. Roll d20 + stat, wager your bankroll, and try to beat The House.">
+  <meta name="theme-color" content="#0b0512">
+  <meta property="og:title" content="Lighters &amp; Lottery">
+  <meta property="og:description" content="A tabletop RPG of bad odds and worse decisions. Your chips are your health bar. The House always wins.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="bg__glow bg__glow--pink"></span>
+    <span class="bg__glow bg__glow--cyan"></span>
+    <span class="bg__scan"></span>
+    <span class="bg__float bg__float--1">🔥</span>
+    <span class="bg__float bg__float--2">🎰</span>
+    <span class="bg__float bg__float--3">🍀</span>
+    <span class="bg__float bg__float--4">🪙</span>
+  </div>
+
+  <main id="app" class="app" tabindex="-1">
+    <noscript>
+      <div class="panel fallback">
+        <h1>LIGHTERS &amp; LOTTERY</h1>
+        <p>This game runs on JavaScript, which is currently off. The House appreciates your restraint, but the raccoon needs you to turn it back on.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <span>LIGHTERS &amp; LOTTERY</span>
+    <span class="site-footer__dot">·</span>
+    <span>fictional chips, fictional consequences</span>
+    <span class="site-footer__dot">·</span>
+    <span>no real money, please</span>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
