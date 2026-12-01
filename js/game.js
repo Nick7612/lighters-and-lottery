@@ -315,6 +315,14 @@
     updateWagerFill();
     const scratch = app.querySelector('[data-scratch]');
     if (scratch) initScratch(scratch);
+    const die = app.querySelector('[data-die]');
+    if (die && window.Die3D) {
+      const stage = die.closest('.die-stage');
+      if (stage) stage.classList.add('has-die3d');
+      const c = state.check;
+      if (c && c.result) window.Die3D.settle(die, c.result.roll);
+      else window.Die3D.idle(die);
+    }
   }
 
   function topbarHTML() {
@@ -690,7 +698,11 @@
       '</div>' +
       '<div class="check-grid">' +
         '<div class="panel die-panel">' +
-          '<div class="die' + dieClass + '" id="die" aria-hidden="true">' + roll + '</div>' +
+          '<div class="die-stage' + dieClass + (c.rolling ? ' is-rolling' : '') + '" id="die-stage" title="A cursed dodecahedron with twenty outcomes. Do not ask.">' +
+            '<canvas class="die3d" id="die" data-die aria-hidden="true"></canvas>' +
+            '<span class="die-fallback" id="die-fallback" aria-hidden="true">' + roll + '</span>' +
+            '<span class="sr-only" id="die-value">' + (c.result ? 'Die result: ' + c.result.roll : 'Die not rolled') + '</span>' +
+          '</div>' +
           '<div class="roll-math">' + math + '</div>' +
         '</div>' +
         '<div class="panel">' + right + '</div>' +
@@ -1387,13 +1399,16 @@
     c.result = null;
     c.roll = null;
     c.rolling = true;
+    const pending = buildResult();
     Sound.roll();
     render();
 
-    await animateDie(isReroll);
+    await animateDie(pending.roll, isReroll);
+    if (state.check !== c || state.screen !== 'check') return;
 
     c.rolling = false;
-    resolveResult();
+    c.roll = pending.roll;
+    c.result = pending;
     render();
 
     const r = c.result;
@@ -1404,17 +1419,31 @@
     else Sound.lose();
   }
 
-  async function animateDie(isReroll) {
+  async function animateDie(target, isReroll) {
     const die = document.getElementById('die');
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (die && window.Die3D) {
+      const duration = reduced ? 0 : (isReroll ? 720 : 980);
+      const ticker = window.setInterval(() => Sound.tick(rand(6)), 72);
+      // The race matters: animation frames stall in a background tab, and the
+      // House does not get to keep the game hanging because you looked away.
+      await Promise.race([
+        window.Die3D.spin(die, target, { duration: duration }),
+        sleep(duration + 500)
+      ]);
+      window.clearInterval(ticker);
+      return;
+    }
+    const fallback = document.getElementById('die-fallback');
     const spins = 12;
     for (let i = 0; i < spins; i++) {
-      if (die) die.textContent = 1 + rand(20);
+      if (fallback) fallback.textContent = 1 + rand(20);
       Sound.tick(i);
       await sleep(isReroll ? 42 : 55);
     }
   }
 
-  function resolveResult() {
+  function buildResult() {
     const c = state.check;
     const option = c.option;
     const dc = effectiveDC(option);
@@ -1478,10 +1507,12 @@
       parts.push({ label: 'LUCKY NUMBER ' + roll + '!', val: '+' + amount });
     }
 
-    if (force) parts.unshift({ label: 'RAGE FLICK — the dice were overruled', val: 'FORCED' });
+    if (force) {
+      const power = currentAbility();
+      parts.unshift({ label: (power ? power.name : 'HERO POWER') + ' — the dice were overruled', val: 'FORCED' });
+    }
 
-    c.roll = roll;
-    c.result = {
+    return {
       roll: roll,
       total: total,
       dc: dc,

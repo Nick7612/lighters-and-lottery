@@ -934,6 +934,7 @@ window.DATA = (function () {
     'The slot machine has a house edge. That is not a bug, that is the entire point.',
     'Side effects of the Eternal Jackpot may include: local fame, mild haunting, and the inability to stop talking about it.',
     'The raccoon is a co-signer, not a financial advisor.',
+    'The House rolls a dodecahedron with twenty outcomes. Geometry has filed a complaint.',
     'If you are reading this in a real casino, put the phone down.'
   ];
 

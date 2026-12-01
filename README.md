@@ -12,7 +12,7 @@ Play: **https://nick7612.github.io/lighters-and-lottery/**
 
 ## What is this?
 
-A zero-build browser game that plays like a cursed tabletop one-shot. Roll d20 + stat, wager your own bankroll, scratch lottery cards, fight a cathedral-sized slot machine, and cash out before your chips — and therefore you — hit zero.
+A zero-build browser game that plays like a cursed tabletop one-shot. Roll d20 + stat on a spinning canvas dodecahedron, wager your own bankroll, scratch lottery cards, fight a cathedral-sized slot machine, and cash out before your chips — and therefore you — hit zero.
 
 Everything is fictional. No real money, no real lighters, no real raccoon. Probably.
 
@@ -37,7 +37,7 @@ The NJ scratch-off is genuinely generated at runtime: new game name, ticket pric
 
 ### The actual rules
 
-- **The check:** roll `d20 + stat` against the House Number. Meet or beat it to win.
+- **The check:** roll `d20 + stat` against the House Number. Meet or beat it to win. The die is a real spinning dodecahedron rendered on canvas — twelve faces, twenty outcomes, zero respect for geometry.
 - **Wager:** choose how many chips to risk (minimum 1). Your chips are also your hit points. At zero chips the run ends.
 - **Win:** gain your wager back as profit, plus a scene stipend.
 - **Lose:** lose your wager. A natural 1 costs one extra chip.
@@ -71,6 +71,7 @@ It also works fine from `file://` because the scripts are plain globals, not ES 
 index.html        page shell
 css/style.css     neon-casino zine styling + responsive/reduced-motion support
 js/data.js        all content: heroes, origins, cards, shop, scenes, boss, copy
+js/die3d.js       dependency-free canvas dodecahedron (idle tumble, spin, settle)
 js/game.js        state machine, checks, wagering, scratch canvas, slot machine
 assets/           favicon + screenshot
 ```
